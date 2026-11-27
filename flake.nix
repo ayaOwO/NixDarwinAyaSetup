@@ -146,7 +146,7 @@
           security.pam.services.sudo_local.touchIdAuth = true;
 
           system.configurationRevision = self.rev or self.dirtyRev or null;
-          system.stateVersion = 6;
+          system.stateVersion = 7;
           nixpkgs.hostPlatform = "aarch64-darwin";
         };
     in

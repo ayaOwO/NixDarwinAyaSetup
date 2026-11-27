@@ -1,11 +1,8 @@
-#!/usr/bin/env just --justfile
-
 # Nix-darwin management tasks
-nix_justfile := "/private/etc/nix-darwin/nix.just"
 
 # Show available tasks
 list:
-    @just --justfile {{nix_justfile}} --list
+    @{{quote(just_executable())}} --justfile {{quote(justfile())}} --list
 
 # Apply the nix-darwin configuration
 switch:
