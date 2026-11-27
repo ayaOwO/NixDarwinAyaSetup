@@ -4,14 +4,18 @@
 list:
     @{{quote(just_executable())}} --justfile {{quote(justfile())}} --list
 
+# Install and activate nix-darwin for the first time
+init:
+    @./scripts/init.sh
+
 # Apply the nix-darwin configuration
 switch:
-    @bash scripts/switch/switch.sh
+    @./scripts/switch.sh
 
 # Clean up old generations and run garbage collection
 clean:
-    @bash scripts/clean/clean.sh
+    @./scripts/clean.sh
 
 # Update flake inputs and apply the configuration
 upgrade:
-    @bash scripts/upgrade/upgrade.sh
+    @./scripts/upgrade.sh

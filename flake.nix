@@ -141,7 +141,6 @@
           };
 
           nix.enable = false;
-          nix.settings.experimental-features = "nix-command flakes";
           nixpkgs.config.allowUnfree = true;
           security.pam.services.sudo_local.touchIdAuth = true;
 
