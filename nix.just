@@ -15,9 +15,8 @@ switch:
 clean:
     @bash clean.sh
 
-# Run install script and update flake inputs + apply configuration
+# Update flake inputs and apply the configuration
 upgrade:
-    @bash install.sh
     @bash upgrade.sh
 
 # Reload SketchyBar after config change (uses running instance)

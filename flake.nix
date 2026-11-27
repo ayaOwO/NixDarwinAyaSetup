@@ -1,10 +1,10 @@
 {
-  description = "Aya's MacBook Pro nix-darwin system flake";
+  description = "Aya's MacBook Air nix-darwin system flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-25.11-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -17,23 +17,82 @@
     }:
     let
       configuration =
-        { pkgs, config, ... }:
-        # let
-        #   # Import nixpkgs for x86_64 to get x64 .NET SDK
-        #   pkgs-x64 = import nixpkgs {
-        #     system = "x86_64-darwin";
-        #     config.allowUnfree = true;
-        #   };
-        # in
+        { ... }:
         {
-          # List packages installed in system profile. To search by name, run:
-          # $ nix-env -qaP | grep wget
-          environment.systemPackages = [
-            pkgs.nixfmt-rfc-style
-            pkgs.python3
-          ];
+          environment.systemPackages = [ ];
+
+          homebrew = {
+            enable = true;
+            prefix = "/opt/homebrew";
+            enableZshIntegration = true;
+
+            taps = [
+              { name = "nikitabobko/tap"; trusted = true; }
+              { name = "FelixKratz/formulae"; trusted = true; }
+              { name = "theboredteam/boring-notch"; trusted = true; }
+            ];
+
+            brews = [
+              "angular-cli"
+              "gh"
+              "just"
+              "neovim"
+              "nixfmt"
+              "node"
+              "python"
+              "mas"
+              "uv"
+              "wireguard-tools"
+            ];
+
+            casks = [
+              "nikitabobko/tap/aerospace"
+              "postman"
+              "google-chrome"
+              "jordanbaird-ice@beta"
+              "dotnet-sdk"
+              "zoom"
+              "spotify"
+              "spotmenu"
+              "pgadmin4"
+              "font-maple-mono-nf"
+              "sf-symbols"
+              "ngrok"
+              "obs"
+              "claude"
+              "chatgpt"
+              "obsidian"
+              "rider"
+              "pycharm"
+              "theboredteam/boring-notch/boring-notch"
+            ];
+
+            masApps = {
+              "Word" = 462054704;
+              "Excel" = 462058435;
+              "WhatsApp" = 310633997;
+            };
+
+            onActivation = {
+              autoUpdate = true;
+              upgrade = true;
+              cleanup = "uninstall";
+            };
+          };
 
           system.primaryUser = "ayak";
+
+          launchd.user.agents.wallpaper.serviceConfig = {
+            ProgramArguments = [
+              "/usr/bin/osascript"
+              "-l"
+              "JavaScript"
+              "${./scripts/set-wallpaper.js}"
+              "${./wallpaper.jpg}"
+            ];
+            LimitLoadToSessionType = "Aqua";
+            RunAtLoad = true;
+          };
 
           system.defaults = {
             finder = {
@@ -58,14 +117,11 @@
               persistent-apps = [
                 "System/Applications/Apps.app"
                 "/System/Cryptexes/App/System/Applications/Safari.app"
-                "/Applications/Google Chrome.app"
                 "/System/Applications/Mail.app"
-                "/Applications/Notion Calendar.app"
+                "/System/Applications/Calendar.app"
                 "/Applications/Obsidian.app"
-                "/Applications/Asana.app"
-                "/Applications/Slack.app"
-                "/Users/ayak/Applications/Rider.app"
-                "/Applications/Cursor.app"
+                "/Applications/Rider.app"
+                "/Applications/PyCharm.app"
                 "/Applications/Spotify.app"
                 "/System/Applications/Utilities/Terminal.app"
               ];
@@ -95,7 +151,7 @@
         };
     in
     {
-      darwinConfigurations."Ayas-MacBook-Pro" = nix-darwin.lib.darwinSystem {
+      darwinConfigurations."Ayas-MacBook-Air" = nix-darwin.lib.darwinSystem {
         modules = [ configuration ];
       };
     };
