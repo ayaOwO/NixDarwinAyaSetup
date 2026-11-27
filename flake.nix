@@ -28,8 +28,6 @@
 
             taps = [
               { name = "nikitabobko/tap"; trusted = true; }
-              { name = "FelixKratz/formulae"; trusted = true; }
-              { name = "theboredteam/boring-notch"; trusted = true; }
             ];
 
             brews = [
@@ -46,6 +44,7 @@
             ];
 
             casks = [
+              "codex"
               "nikitabobko/tap/aerospace"
               "postman"
               "google-chrome"
@@ -64,13 +63,14 @@
               "obsidian"
               "rider"
               "pycharm"
-              "theboredteam/boring-notch/boring-notch"
             ];
 
             masApps = {
               "Word" = 462054704;
               "Excel" = 462058435;
               "WhatsApp" = 310633997;
+              "Bitwarden" = 1352778147;
+              "uBlock Origin Lite" = 6745342698;
             };
 
             onActivation = {
@@ -87,8 +87,8 @@
               "/usr/bin/osascript"
               "-l"
               "JavaScript"
-              "${./scripts/set-wallpaper.js}"
-              "${./wallpaper.jpg}"
+              "${./scripts/set-wallpaper/set-wallpaper.js}"
+              "${./scripts/set-wallpaper/wallpaper.jpg}"
             ];
             LimitLoadToSessionType = "Aqua";
             RunAtLoad = true;
@@ -108,7 +108,7 @@
               ShowDayOfWeek = true;
             };
             dock = {
-              wvous-tl-corner = 1; # Top-left: Mission Control
+              wvous-tl-corner = 1; # Top-left: Disabled
               wvous-tr-corner = 12; # Top-right: Notification Center
               wvous-br-corner = 1; # Bottom-right: disabled
               wvous-bl-corner = 1; # Bottom-left: disabled

@@ -9,16 +9,12 @@ list:
 
 # Apply the nix-darwin configuration
 switch:
-    @bash switch.sh
+    @bash scripts/switch/switch.sh
 
 # Clean up old generations and run garbage collection
 clean:
-    @bash clean.sh
+    @bash scripts/clean/clean.sh
 
 # Update flake inputs and apply the configuration
 upgrade:
-    @bash upgrade.sh
-
-# Reload SketchyBar after config change (uses running instance)
-sketchybar:
-    sketchybar --reload
+    @bash scripts/upgrade/upgrade.sh
