@@ -27,7 +27,7 @@
     }:
     let
       configuration =
-        { ... }:
+        { config, ... }:
         {
           environment.systemPackages = [ ];
 
@@ -115,6 +115,16 @@
                 ]
                 (builtins.readFile "${glazewm-config}/glazewm/config.yaml");
             };
+          };
+
+          launchd.user.agents.ensure-repos.serviceConfig = {
+            ProgramArguments = [
+              "/bin/mkdir"
+              "-p"
+              "${config.users.users.${config.system.primaryUser}.home}/Repos"
+            ];
+            LimitLoadToSessionType = "Aqua";
+            RunAtLoad = true;
           };
 
           launchd.user.agents.wallpaper.serviceConfig = {
