@@ -27,7 +27,7 @@
     }:
     let
       configuration =
-        { config, ... }:
+        { config, pkgs, ... }:
         {
           environment.systemPackages = [ ];
 
@@ -101,19 +101,17 @@
             backupFileExtension = "before-home-manager";
             users.ayak = {
               home.stateVersion = "26.05";
-              # Adapt the Windows commands from the shared config for macOS.
-              home.file.".glzr/glazewm/config.yaml".text = builtins.replaceStrings
-                [
-                  "shell-exec --hide-window zebar"
-                  "shell-exec --hide-window  taskkill /IM zebar.exe /F"
-                  "'shell-exec cmd'"
-                ]
-                [
-                  "shell-exec /usr/bin/open -a /Applications/Zebar.app"
-                  "shell-exec /usr/bin/pkill -x zebar"
-                  "'shell-exec /usr/bin/open -a Terminal'"
-                ]
-                (builtins.readFile "${glazewm-config}/glazewm/config.yaml");
+              home.file.".glzr" = {
+                recursive = true;
+                source = pkgs.runCommand "glzr-config" { } ''
+                  mkdir -p "$out"
+                  cp -R ${glazewm-config}/glazewm ${glazewm-config}/zebar "$out/"
+
+                  # Zebar writes its startup selections to settings.json.
+                  chmod u+w "$out/zebar"
+                  rm -f "$out/zebar/settings.json"
+                '';
+              };
             };
           };
 
