@@ -161,6 +161,8 @@
                 "/System/Applications/Utilities/Terminal.app"
               ];
             };
+            CustomUserPreferences.NSGlobalDomain.AppleAccentColor = 3; # Green
+
             NSGlobalDomain = {
               AppleShowAllExtensions = true;
               AppleShowAllFiles = true;
