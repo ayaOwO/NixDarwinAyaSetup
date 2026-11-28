@@ -22,9 +22,98 @@
     }:
     let
       configuration =
-        { config, pkgs, ... }:
         {
-          environment.systemPackages = [ ];
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        let
+          aerospace = "${config.homebrew.prefix}/bin/aerospace";
+          workspaces = lib.escapeShellArgs (
+            (builtins.fromTOML (builtins.readFile ./aerospace.toml)).persistent-workspaces
+          );
+          sketchybar = "${config.homebrew.prefix}/bin/sketchybar";
+          calendarStatus = pkgs.stdenv.mkDerivation {
+            pname = "sketchybar-calendar-status";
+            version = "1.0";
+            dontUnpack = true;
+            nativeBuildInputs = [ pkgs.swift ];
+            buildPhase = ''
+              swiftc -O -target arm64-apple-macosx14.0 ${./scripts/sketchybar/calendar-status.swift} \
+                -o sketchybar-calendar-status
+            '';
+            installPhase = ''
+              app="$out/Applications/SketchyBar Calendar.app"
+              install -Dm755 sketchybar-calendar-status "$app/Contents/MacOS/sketchybar-calendar-status"
+              install -Dm644 ${./scripts/sketchybar/calendar-status.plist} "$app/Contents/Info.plist"
+            '';
+            postFixup = ''
+              /usr/bin/codesign --force --sign - "$app"
+            '';
+          };
+          scriptText =
+            name: variables: arguments:
+            lib.concatMapAttrsStringSep "\n" (key: value: "${key}=${lib.escapeShellArg value}") variables
+            + arguments
+            + builtins.readFile (./scripts/sketchybar + "/${name}.sh");
+          workspaceArgs = "\nset -- ${workspaces}\n";
+          scripts = {
+            refreshBar = pkgs.writeShellScript "sketchybar-appearance" (
+              scriptText "appearance" {
+                AEROSPACE = aerospace;
+                SKETCHYBAR = sketchybar;
+              } workspaceArgs
+            );
+            refreshApps = pkgs.writeShellScript "sketchybar-workspace-apps" (
+              scriptText "workspace-apps" {
+                AEROSPACE = aerospace;
+                SKETCHYBAR = sketchybar;
+                JQ = lib.getExe pkgs.jq;
+              } workspaceArgs
+            );
+            nowPlaying = pkgs.writeShellScript "sketchybar-now-playing" (
+              scriptText "now-playing" {
+                SKETCHYBAR = sketchybar;
+                JQ = lib.getExe pkgs.jq;
+                MEDIA_CONTROL = "${config.homebrew.prefix}/bin/media-control";
+              } "\n"
+            );
+            calendarLabel = pkgs.writeShellScript "sketchybar-calendar-label" (
+              scriptText "calendar-label" {
+                SKETCHYBAR = sketchybar;
+                CALENDAR_APP = "${calendarStatus}/Applications/SketchyBar Calendar.app";
+              } "\n"
+            );
+          };
+          sketchybarConfig = pkgs.writeShellScript "sketchybarrc" (
+            scriptText "sketchybarrc" {
+              AEROSPACE = aerospace;
+              REFRESH_BAR = scripts.refreshBar;
+              REFRESH_APPS = scripts.refreshApps;
+              NOW_PLAYING = scripts.nowPlaying;
+              CALENDAR_LABEL = scripts.calendarLabel;
+            } workspaceArgs
+          );
+        in
+        {
+          environment.systemPackages = [ calendarStatus ];
+
+          launchd.user.agents.sketchybar = {
+            path = [
+              "${config.homebrew.prefix}/bin"
+              config.environment.systemPath
+            ];
+            serviceConfig = {
+              ProgramArguments = [
+                sketchybar
+                "--config"
+                (toString sketchybarConfig)
+              ];
+              KeepAlive = true;
+              RunAtLoad = true;
+            };
+          };
 
           homebrew = {
             enable = true;
@@ -33,12 +122,17 @@
 
             taps = [
               {
+                name = "felixkratz/formulae";
+                trusted = true;
+              }
+              {
                 name = "nikitabobko/tap";
                 trusted = true;
               }
             ];
 
             brews = [
+              "felixkratz/formulae/sketchybar"
               "angular-cli"
               "gh"
               "just"
@@ -47,6 +141,7 @@
               "node"
               "python"
               "mas"
+              "media-control"
               "uv"
               "wireguard-tools"
             ];
