@@ -7,11 +7,21 @@
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    glazewm-config = {
+      url = "github:ayaOwO/glazeWM3-config/main";
+      flake = false;
+    };
   };
 
   outputs =
     inputs@{
       self,
+      glazewm-config,
+      home-manager,
       nix-darwin,
       nixpkgs,
     }:
@@ -27,7 +37,7 @@
             enableZshIntegration = true;
 
             taps = [
-              { name = "nikitabobko/tap"; trusted = true; }
+              { name = "glzr-io/tap"; trusted = true; }
             ];
 
             brews = [
@@ -45,7 +55,8 @@
 
             casks = [
               "codex"
-              "nikitabobko/tap/aerospace"
+              "glzr-io/tap/glazewm"
+              "glzr-io/tap/zebar"
               "postman"
               "google-chrome"
               "jordanbaird-ice@beta"
@@ -81,6 +92,29 @@
           };
 
           system.primaryUser = "ayak";
+          users.users.ayak.home = "/Users/ayak";
+
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "before-home-manager";
+            users.ayak = {
+              home.stateVersion = "26.05";
+              # Adapt the Windows commands from the shared config for macOS.
+              home.file.".glzr/glazewm/config.yaml".text = builtins.replaceStrings
+                [
+                  "shell-exec --hide-window zebar"
+                  "shell-exec --hide-window  taskkill /IM zebar.exe /F"
+                  "'shell-exec cmd'"
+                ]
+                [
+                  "shell-exec /usr/bin/open -a /Applications/Zebar.app"
+                  "shell-exec /usr/bin/pkill -x zebar"
+                  "'shell-exec /usr/bin/open -a Terminal'"
+                ]
+                (builtins.readFile "${glazewm-config}/glazewm/config.yaml");
+            };
+          };
 
           launchd.user.agents.wallpaper.serviceConfig = {
             ProgramArguments = [
@@ -151,7 +185,10 @@
     in
     {
       darwinConfigurations."Ayas-MacBook-Air" = nix-darwin.lib.darwinSystem {
-        modules = [ configuration ];
+        modules = [
+          configuration
+          home-manager.darwinModules.home-manager
+        ];
       };
     };
 }

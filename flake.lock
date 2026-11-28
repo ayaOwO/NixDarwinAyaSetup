@@ -1,5 +1,43 @@
 {
   "nodes": {
+    "glazewm-config": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1735588048,
+        "narHash": "sha256-Ag+2DQVmcHX8Y3T43HY7tAq3iWM2kfibgBLwdp+0xys=",
+        "owner": "ayaOwO",
+        "repo": "glazeWM3-config",
+        "rev": "a5baa25cb2352f30941ec83cc94438806301f6f8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ayaOwO",
+        "ref": "main",
+        "repo": "glazeWM3-config",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795325060,
+        "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.05",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -39,6 +77,8 @@
     },
     "root": {
       "inputs": {
+        "glazewm-config": "glazewm-config",
+        "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs"
       }
