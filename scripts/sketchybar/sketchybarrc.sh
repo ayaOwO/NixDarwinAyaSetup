@@ -1,4 +1,4 @@
-sketchybar --bar position=bottom height=28 y_offset=4 display=all topmost=window drawing=on \
+sketchybar --bar position=bottom height=28 y_offset=2 display=all topmost=window drawing=on \
   margin=6 corner_radius=10 padding_left=8 padding_right=8 font_smoothing=on
 sketchybar --default icon.drawing=off label.font="Helvetica Neue:Medium:13.0" \
   label.padding_left=8 label.padding_right=8
