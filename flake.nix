@@ -74,6 +74,7 @@
               "obsidian"
               "rider"
               "pycharm"
+              "docker-desktop"
             ];
 
             masApps = {
