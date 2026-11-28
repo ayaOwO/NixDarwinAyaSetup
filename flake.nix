@@ -32,7 +32,10 @@
             enableZshIntegration = true;
 
             taps = [
-              { name = "glzr-io/tap"; trusted = true; }
+              {
+                name = "nikitabobko/tap";
+                trusted = true;
+              }
             ];
 
             brews = [
@@ -50,8 +53,7 @@
 
             casks = [
               "codex"
-              "glzr-io/tap/glazewm"
-              "glzr-io/tap/zebar"
+              "nikitabobko/tap/aerospace"
               "postman"
               "google-chrome"
               "jordanbaird-ice@beta"
@@ -96,30 +98,7 @@
             backupFileExtension = "before-home-manager";
             users.ayak = {
               home.stateVersion = "26.05";
-              home.file.".glzr" = {
-                recursive = true;
-                source =
-                  let
-                    macPack = ./zebar/Mac;
-                    airDist = pkgs.buildNpmPackage {
-                      pname = "zebar-air";
-                      version = "0.0.0";
-                      src = macPack + "/Air";
-                      npmDepsHash = "sha256-tdegyPjWoWJepuDVbc3H+n17ix7Zk5LAYbGEhJ8mpb4=";
-                      installPhase = ''
-                        runHook preInstall
-                        cp -R dist "$out"
-                        runHook postInstall
-                      '';
-                    };
-                  in
-                  pkgs.runCommand "glzr-config" { } ''
-                    mkdir -p "$out/zebar/Mac/Air"
-                    cp -R ${./glazewm} "$out/glazewm"
-                    cp -R ${macPack}/zpack.json ${macPack}/resources "$out/zebar/Mac/"
-                    cp -R ${airDist} "$out/zebar/Mac/Air/dist"
-                  '';
-              };
+              home.file.".aerospace.toml".source = ./aerospace.toml;
             };
           };
 
@@ -183,7 +162,7 @@
               AppleShowAllExtensions = true;
               AppleShowAllFiles = true;
               AppleICUForce24HourTime = true;
-              _HIHideMenuBar = true;
+              _HIHideMenuBar = false;
               InitialKeyRepeat = 15;
               KeyRepeat = 2;
               ApplePressAndHoldEnabled = false;
