@@ -98,6 +98,7 @@
             backupFileExtension = "before-home-manager";
             users.ayak = {
               home.stateVersion = "26.05";
+              home.file."justfile".source = ./home.justfile;
               home.file.".aerospace.toml".source = ./aerospace.toml;
             };
           };
