@@ -6,6 +6,7 @@ config-version = 2
 
 # Start AeroSpace at login
 start-at-login = true
+auto-reload-config = true
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -40,12 +41,13 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config version is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1-Work", "2-Work++", "3-Work#", "4-Schedule", "5-Browser", "6", "7", "8", "9-Chat", "A"]
+persistent-workspaces = ["1-Work", "2-Work++", "3-Work#", "4-Schedule", "5-Browser", "6", "7", "8", "9-Chat"]
 
 # A callback that runs every time binding mode changes
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 on-mode-changed = []
+focus-follows-mouse.enabled = true
 
 # Assign workspaces to monitors (1-indexed). See:
 # https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
@@ -147,7 +149,6 @@ on-mode-changed = []
     alt-7 = 'workspace 7'
     alt-8 = 'workspace 8'
     alt-9 = 'workspace 9-Chat'
-    alt-a = 'workspace A'
     alt-f = 'fullscreen'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
@@ -160,7 +161,6 @@ on-mode-changed = []
     alt-shift-7 = 'move-node-to-workspace 7'
     alt-shift-8 = 'move-node-to-workspace 8'
     alt-shift-9 = 'move-node-to-workspace 9-Chat'
-    alt-shift-a = 'move-node-to-workspace A'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'
