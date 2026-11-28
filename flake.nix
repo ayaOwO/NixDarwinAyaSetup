@@ -113,18 +113,6 @@
             RunAtLoad = true;
           };
 
-          launchd.user.agents.wallpaper.serviceConfig = {
-            ProgramArguments = [
-              "/usr/bin/osascript"
-              "-l"
-              "JavaScript"
-              "${./scripts/set-wallpaper/set-wallpaper.js}"
-              "${./scripts/set-wallpaper/wallpaper.jpg}"
-            ];
-            LimitLoadToSessionType = "Aqua";
-            RunAtLoad = true;
-          };
-
           system.defaults = {
             finder = {
               ShowPathbar = true;
