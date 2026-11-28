@@ -11,16 +11,11 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    glazewm-config = {
-      url = "github:ayaOwO/glazeWM3-config/main";
-      flake = false;
-    };
   };
 
   outputs =
     inputs@{
       self,
-      glazewm-config,
       home-manager,
       nix-darwin,
       nixpkgs,
@@ -103,14 +98,27 @@
               home.stateVersion = "26.05";
               home.file.".glzr" = {
                 recursive = true;
-                source = pkgs.runCommand "glzr-config" { } ''
-                  mkdir -p "$out"
-                  cp -R ${glazewm-config}/glazewm ${glazewm-config}/zebar "$out/"
-
-                  # Zebar writes its startup selections to settings.json.
-                  chmod u+w "$out/zebar"
-                  rm -f "$out/zebar/settings.json"
-                '';
+                source =
+                  let
+                    macPack = ./zebar/Mac;
+                    airDist = pkgs.buildNpmPackage {
+                      pname = "zebar-air";
+                      version = "0.0.0";
+                      src = macPack + "/Air";
+                      npmDepsHash = "sha256-tdegyPjWoWJepuDVbc3H+n17ix7Zk5LAYbGEhJ8mpb4=";
+                      installPhase = ''
+                        runHook preInstall
+                        cp -R dist "$out"
+                        runHook postInstall
+                      '';
+                    };
+                  in
+                  pkgs.runCommand "glzr-config" { } ''
+                    mkdir -p "$out/zebar/Mac/Air"
+                    cp -R ${./glazewm} "$out/glazewm"
+                    cp -R ${macPack}/zpack.json ${macPack}/resources "$out/zebar/Mac/"
+                    cp -R ${airDist} "$out/zebar/Mac/Air/dist"
+                  '';
               };
             };
           };
