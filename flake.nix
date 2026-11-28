@@ -198,11 +198,12 @@
             };
           };
 
-          launchd.user.agents.ensure-repos.serviceConfig = {
+          launchd.user.agents.ensure-directories.serviceConfig = {
             ProgramArguments = [
               "/bin/mkdir"
               "-p"
               "${config.users.users.${config.system.primaryUser}.home}/Repos"
+              "${config.users.users.${config.system.primaryUser}.home}/Pictures/Screenshots"
             ];
             LimitLoadToSessionType = "Aqua";
             RunAtLoad = true;
