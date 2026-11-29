@@ -23,7 +23,7 @@ guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else { exit(0
 let now = Date()
 let calendar = Calendar.current
 let today = calendar.startOfDay(for: now)
-guard let end = calendar.date(byAdding: .day, value: 7, to: today) else { exit(0) }
+guard let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) else { exit(0) }
 
 let selectionFile = FileManager.default.homeDirectoryForCurrentUser
     .appendingPathComponent(".config/sketchybar/calendars.txt")
@@ -34,9 +34,12 @@ let names = Set((try? String(contentsOf: selectionFile, encoding: .utf8))?
 let calendars = names.isEmpty ? nil : store.calendars(for: .event).filter { names.contains($0.title) }
 if calendars?.isEmpty == true { exit(0) }
 
-let predicate = store.predicateForEvents(withStart: today, end: end, calendars: calendars)
+let predicate = store.predicateForEvents(withStart: today, end: tomorrow, calendars: calendars)
 let events = store.events(matching: predicate)
-    .filter { !$0.isAllDay && $0.status != .canceled && $0.endDate > now }
+    .filter {
+        !$0.isAllDay && $0.status != .canceled && $0.startDate >= today
+            && $0.startDate < tomorrow && $0.endDate > now
+    }
     .sorted { $0.startDate < $1.startDate }
 
 if let event = events.first, let start = event.startDate, let end = event.endDate {
